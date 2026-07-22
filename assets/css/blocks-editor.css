@@ -1,0 +1,25 @@
+.taxext-block-editor-preview {
+	min-height: 80px;
+}
+
+.taxext-block-term-selector__list {
+	border: 1px solid #ddd;
+	max-height: 280px;
+	overflow: auto;
+	padding: 8px;
+}
+
+.taxext-block-term-selector__item .components-base-control {
+	margin-bottom: 4px;
+}
+
+.taxext-block-term-selector__actions {
+	display: flex;
+	gap: 8px;
+	margin-top: 10px;
+}
+
+.taxext-block-term-selector__loading {
+	padding: 16px;
+	text-align: center;
+}

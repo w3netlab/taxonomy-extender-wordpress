@@ -1,0 +1,72 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 2,
+	"name": "taxonomy-extender/enhanced-categories",
+	"version": "1.2.1",
+	"title": "Enhanced Categories",
+	"category": "widgets",
+	"icon": "category",
+	"description": "Display categories as a list or dropdown with exclusion controls.",
+	"keywords": ["categories", "taxonomy", "exclude"],
+	"textdomain": "taxonomy-extender",
+	"editorScript": "taxext-blocks-editor",
+	"editorStyle": "taxext-blocks-editor",
+	"style": "taxext-blocks",
+	"attributes": {
+		"title": { "type": "string", "default": "Categories" },
+		"headingLevel": { "type": "number", "default": 2 },
+		"displayAsDropdown": { "type": "boolean", "default": false },
+		"showCount": { "type": "boolean", "default": false },
+		"showHierarchy": { "type": "boolean", "default": true },
+		"orderby": { "type": "string", "default": "name" },
+		"order": { "type": "string", "default": "ASC" },
+		"excludedTermIds": { "type": "array", "items": { "type": "number" }, "default": [] }
+	},
+	"supports": {
+		"align": true,
+		"anchor": true,
+		"html": false,
+		"spacing": {
+			"margin": true,
+			"padding": true,
+			"__experimentalDefaultControls": {
+				"margin": false,
+				"padding": false
+			}
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true,
+			"__experimentalFontFamily": true,
+			"__experimentalFontWeight": true,
+			"__experimentalFontStyle": true,
+			"__experimentalTextTransform": true,
+			"__experimentalTextDecoration": true,
+			"__experimentalLetterSpacing": true,
+			"__experimentalDefaultControls": {
+				"fontSize": true
+			}
+		},
+		"color": {
+			"gradients": true,
+			"link": true,
+			"__experimentalDefaultControls": {
+				"background": true,
+				"text": true,
+				"link": true
+			}
+		},
+		"__experimentalBorder": {
+			"radius": true,
+			"color": true,
+			"width": true,
+			"style": true,
+			"__experimentalDefaultControls": {
+				"radius": true,
+				"color": true,
+				"width": true,
+				"style": true
+			}
+		}
+	}
+}

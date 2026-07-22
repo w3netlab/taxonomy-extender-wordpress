@@ -1,0 +1,50 @@
+.taxext-settings-wrap {
+	max-width: 960px;
+}
+
+.taxext-settings-wrap .form-table {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	margin-bottom: 24px;
+}
+
+.taxext-settings-wrap .form-table th,
+.taxext-settings-wrap .form-table td {
+	padding: 18px 20px;
+}
+
+.taxext-term-selector {
+	margin: 16px 0;
+}
+
+.taxext-term-selector__list {
+	background: #fff;
+	border: 1px solid #8c8f94;
+	border-radius: 2px;
+	max-height: 240px;
+	overflow: auto;
+	padding: 6px;
+}
+
+.taxext-term-selector__item {
+	align-items: flex-start;
+	display: flex;
+	gap: 6px;
+	padding: 5px 6px 5px calc(6px + (var(--taxext-term-depth, 0) * 14px));
+}
+
+.taxext-term-selector__item:hover {
+	background: #f0f0f1;
+}
+
+.taxext-term-selector__item input {
+	margin-top: 2px;
+}
+
+.taxext-term-selector__item small {
+	color: #646970;
+}
+
+.taxext-term-selector__actions {
+	margin-top: 8px;
+}

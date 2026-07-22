@@ -1,0 +1,60 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 2,
+	"name": "taxonomy-extender/enhanced-tag-cloud",
+	"version": "1.2.1",
+	"title": "Enhanced Tag Cloud",
+	"category": "widgets",
+	"icon": "tag",
+	"description": "Display a configurable tag cloud with exclusion controls.",
+	"keywords": ["tags", "tag cloud", "exclude"],
+	"textdomain": "taxonomy-extender",
+	"editorScript": "taxext-blocks-editor",
+	"editorStyle": "taxext-blocks-editor",
+	"style": "taxext-blocks",
+	"attributes": {
+		"title": { "type": "string", "default": "Tags" },
+		"headingLevel": { "type": "number", "default": 2 },
+		"showCount": { "type": "boolean", "default": false },
+		"number": { "type": "number", "default": 45 },
+		"smallest": { "type": "number", "default": 8 },
+		"largest": { "type": "number", "default": 22 },
+		"orderby": { "type": "string", "default": "name" },
+		"order": { "type": "string", "default": "ASC" },
+		"format": { "type": "string", "default": "flat" },
+		"excludedTermIds": { "type": "array", "items": { "type": "number" }, "default": [] }
+	},
+	"styles": [
+		{ "name": "default", "label": "Default", "isDefault": true },
+		{ "name": "outline", "label": "Outline" }
+	],
+	"supports": {
+		"align": true,
+		"anchor": true,
+		"html": false,
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"lineHeight": true,
+			"__experimentalFontFamily": true,
+			"__experimentalFontWeight": true,
+			"__experimentalFontStyle": true,
+			"__experimentalTextTransform": true,
+			"__experimentalLetterSpacing": true
+		},
+		"__experimentalBorder": {
+			"radius": true,
+			"color": true,
+			"width": true,
+			"style": true,
+			"__experimentalDefaultControls": {
+				"radius": true,
+				"color": true,
+				"width": true,
+				"style": true
+			}
+		}
+	}
+}
