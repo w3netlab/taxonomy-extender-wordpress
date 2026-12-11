@@ -62,6 +62,9 @@ function is_enabled( $key ) {
 /**
  * Sanitizes the settings array.
  *
+ * WordPress runs this twice when the option is saved for the first time, so a
+ * stored 0 has to stay 0.
+ *
  * @param mixed $input Submitted value.
  * @return array<string,int>
  */
@@ -70,7 +73,7 @@ function sanitize_settings( $input ) {
 	$sanitized = array();
 
 	foreach ( array_keys( get_defaults() ) as $key ) {
-		$sanitized[ $key ] = isset( $input[ $key ] ) ? 1 : 0;
+		$sanitized[ $key ] = empty( $input[ $key ] ) ? 0 : 1;
 	}
 
 	return $sanitized;
