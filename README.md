@@ -13,14 +13,14 @@ working on the code.
 
 | Path | What it is |
 | --- | --- |
-| `taxonomy-extender.php` | Main file: version, constants, Freemius start, loads the modules |
+| `taxonomy-extender.php` | Main file: version, constants, loads the modules |
 | `modules/settings.php` | Settings > Taxonomy Extender |
 | `modules/category-tag-support.php` | Categories and tags on pages, pages in archives |
 | `modules/enhanced-*-widget.php` | The two classic widgets |
 | `modules/term-selector.php` | The searchable "exclude" list in the widgets |
 | `modules/widget-exclusions.php` | Hides the excluded terms, and supports widgets saved up to version 1.2.1 |
 | `modules/blocks.php`, `blocks/`, `assets/` | The two blocks and their scripts and styles |
-| `vendor/freemius/` | Freemius SDK. Other people's code: do not edit, only replace with a new release |
+| `modules/freemius-cleanup.php`, `uninstall.php` | Clean up after the Freemius SDK, which was part of the plugin up to 1.2.1 |
 | `.wordpress-org/` | Banner, icon, screenshots and Live Preview (SVN `assets/`) |
 
 ## History

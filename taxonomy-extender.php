@@ -37,44 +37,6 @@ if ( ! defined( 'TAXEXT_URL' ) ) {
 	define( 'TAXEXT_URL', plugin_dir_url( __FILE__ ) );
 }
 
-if ( ! function_exists( __NAMESPACE__ . '\\taxext_freemius' ) ) {
-	/**
-	 * Returns the Freemius SDK instance.
-	 *
-	 * @return \Freemius
-	 */
-	function taxext_freemius() {
-		global $taxext_freemius;
-
-		if ( ! isset( $taxext_freemius ) ) {
-			require_once TAXEXT_DIR . 'vendor/freemius/start.php';
-
-			$taxext_freemius = fs_dynamic_init(
-				array(
-					'id'             => '18665',
-					'slug'           => 'taxonomy-extender',
-					'type'           => 'plugin',
-					'public_key'     => 'pk_513953c698f6ab4562f7fc930185f',
-					'is_premium'     => false,
-					'has_addons'     => false,
-					'has_paid_plans' => false,
-					'menu'           => array(
-						'first-path' => 'plugins.php',
-						'account'    => false,
-						'contact'    => false,
-						'support'    => false,
-					),
-				)
-			);
-		}
-
-		return $taxext_freemius;
-	}
-
-	taxext_freemius();
-	do_action( 'taxext_freemius_loaded' );
-}
-
 require_once TAXEXT_DIR . 'modules/settings.php';
 require_once TAXEXT_DIR . 'modules/term-selector.php';
 require_once TAXEXT_DIR . 'modules/widget-exclusions.php';
@@ -82,3 +44,4 @@ require_once TAXEXT_DIR . 'modules/category-tag-support.php';
 require_once TAXEXT_DIR . 'modules/enhanced-categories-widget.php';
 require_once TAXEXT_DIR . 'modules/enhanced-tag-cloud-widget.php';
 require_once TAXEXT_DIR . 'modules/blocks.php';
+require_once TAXEXT_DIR . 'modules/freemius-cleanup.php';

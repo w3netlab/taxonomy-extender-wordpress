@@ -3,6 +3,7 @@
 	<description>WordPress coding standards and PHP compatibility for the plugin's own code.</description>
 
 	<file>taxonomy-extender.php</file>
+	<file>uninstall.php</file>
 	<file>modules</file>
 	<file>tests/phpunit</file>
 

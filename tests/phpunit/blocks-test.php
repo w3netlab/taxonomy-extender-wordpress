@@ -71,6 +71,33 @@ class Taxext_Blocks_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * With the hierarchy on, sub-categories are hidden with their parent.
+	 */
+	public function test_categories_block_hides_sub_categories() {
+		$fruit  = self::factory()->category->create( array( 'name' => 'Fruit' ) );
+		$secret = self::factory()->category->create( array( 'name' => 'Secret' ) );
+		$child  = self::factory()->category->create(
+			array(
+				'name'   => 'Child',
+				'parent' => $secret,
+			)
+		);
+		self::factory()->post->create( array( 'post_category' => array( $fruit, $secret, $child ) ) );
+
+		foreach ( array( 'false', 'true' ) as $dropdown ) {
+			foreach ( array( 'false', 'true' ) as $hierarchy ) {
+				$output = do_blocks( '<!-- wp:taxonomy-extender/enhanced-categories {"displayAsDropdown":' . $dropdown . ',"showHierarchy":' . $hierarchy . ',"excludedTermIds":[' . $secret . ']} /-->' );
+				$case   = "dropdown=$dropdown hierarchy=$hierarchy";
+
+				$this->assertStringContainsString( 'Fruit', $output, $case );
+				$this->assertStringNotContainsString( 'Secret', $output, $case );
+				$is_listed = false !== strpos( $output, 'Child' );
+				$this->assertSame( 'false' === $hierarchy, $is_listed, $case );
+			}
+		}
+	}
+
+	/**
 	 * Excluded tags are hidden.
 	 */
 	public function test_tag_cloud_block_hides_excluded_terms() {

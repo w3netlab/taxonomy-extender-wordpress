@@ -1,5 +1,3 @@
-# Note: vendor/freemius/ ships with the plugin, so vendor/ must NOT be ignored.
-
 # Development tools (Composer and npm)
 /dev-vendor/
 /node_modules/
@@ -26,6 +24,3 @@
 .DS_Store
 Thumbs.db
 desktop.ini
-
-# The Freemius SDK downloads this file while the plugin runs
-/vendor/freemius/assets/img/taxonomy-extender.png
