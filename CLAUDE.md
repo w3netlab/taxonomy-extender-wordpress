@@ -1,0 +1,21 @@
+# Taxonomy Extender – notes for Claude
+
+WordPress.org plugin with real users. An update must not break existing sites.
+
+- The owner merges pull requests and publishes releases. Never commit to the
+  WordPress.org SVN, never merge, never enable auto-merge.
+- Write to the owner in plain, short English. Commands are for PowerShell 7.
+- Plugin files are at the repository root (SVN `trunk/`). Directory images are in
+  `.wordpress-org/` (SVN `assets/`). `.distignore` lists what does not ship.
+- `vendor/freemius/` ships with the plugin and is third-party code. Do not edit it.
+- No build step: the JavaScript and CSS in `assets/` are the files that ship.
+
+Do not rename these, sites have them stored in the database:
+
+- option `taxext_settings` and its keys
+- widget IDs `taxext_custom_categories`, `taxext_custom_tag_cloud` and their
+  fields `excluded_categories`, `excluded_tags`
+- blocks `taxonomy-extender/enhanced-categories`,
+  `taxonomy-extender/enhanced-tag-cloud` and their attributes
+- filters `taxext_feature_enabled`, `taxext_include_pages_in_archive`,
+  `taxext_archive_post_types`

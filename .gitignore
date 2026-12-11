@@ -1,0 +1,28 @@
+# Note: vendor/freemius/ ships with the plugin, so vendor/ must NOT be ignored.
+
+# Development tools (Composer and npm)
+/dev-vendor/
+/node_modules/
+/.phpunit.cache/
+/.phpunit.result.cache
+
+# Built release
+/dist/
+
+# Local settings
+/.wp-env.override.json
+/phpcs.xml
+/phpunit.xml
+.env
+.env.*
+*.log
+
+# Claude Code local settings
+/.claude/settings.local.json
+
+# Editors and operating systems
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini

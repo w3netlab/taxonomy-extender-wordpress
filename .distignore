@@ -1,0 +1,27 @@
+# Files that must never reach the plugin zip or the WordPress.org trunk/.
+/.claude
+/.distignore
+/.editorconfig
+/.git
+/.gitattributes
+/.github
+/.gitignore
+/.wordpress-org
+/.wp-env.json
+/.wp-env.override.json
+/CLAUDE.md
+/README.md
+/bin
+/composer.json
+/composer.lock
+/dev-vendor
+/dist
+/docs
+/node_modules
+/package.json
+/package-lock.json
+/phpcs.xml
+/phpcs.xml.dist
+/phpunit.xml
+/phpunit.xml.dist
+/tests
