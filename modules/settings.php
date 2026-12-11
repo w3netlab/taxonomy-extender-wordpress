@@ -36,7 +36,7 @@ function get_defaults() {
  *
  * @return array<string,int>
  */
-function get_settings() {
+function get_feature_settings() {
 	$settings = get_option( 'taxext_settings', array() );
 
 	if ( ! is_array( $settings ) ) {
@@ -53,7 +53,7 @@ function get_settings() {
  * @return bool
  */
 function is_enabled( $key ) {
-	$settings = get_settings();
+	$settings = get_feature_settings();
 	$enabled  = ! empty( $settings[ $key ] );
 
 	return (bool) apply_filters( 'taxext_feature_enabled', $enabled, $key, $settings );
@@ -179,7 +179,7 @@ add_filter( 'plugin_action_links_' . plugin_basename( TAXEXT_FILE ), __NAMESPACE
  * @param array<string,string> $args Field arguments.
  */
 function render_checkbox_field( $args ) {
-	$settings = get_settings();
+	$settings = get_feature_settings();
 	$key      = $args['key'];
 	?>
 	<label for="taxext-<?php echo esc_attr( $key ); ?>">

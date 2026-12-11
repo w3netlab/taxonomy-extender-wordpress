@@ -16,13 +16,10 @@
 	<rule ref="WordPress-Docs"/>
 	<rule ref="PHPCompatibilityWP"/>
 
-	<!-- The widget files keep their published names, and get_settings() is the plugin's own namespaced function. -->
+	<!-- The widget files keep their published names. -->
 	<rule ref="WordPress.Files.FileName">
 		<exclude-pattern>modules/*</exclude-pattern>
 		<exclude-pattern>tests/*</exclude-pattern>
-	</rule>
-	<rule ref="WordPress.WP.DeprecatedFunctions.get_settingsFound">
-		<severity>0</severity>
 	</rule>
 
 	<rule ref="WordPress.WP.I18n">
