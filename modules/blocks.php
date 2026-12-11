@@ -241,6 +241,11 @@ function render_categories_block( $attributes ) {
 		'exclude'      => $excluded,
 	);
 
+	// WordPress hides sub-categories with their parent in the list. Do the same in the dropdown.
+	if ( $hierarchical ) {
+		$query_args['exclude_tree'] = $excluded;
+	}
+
 	$heading = render_heading( $title, $heading_level );
 	$content = '';
 

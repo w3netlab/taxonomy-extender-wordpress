@@ -126,6 +126,8 @@ function render_tag_exclusions( $widget, $instance ) {
 /**
  * Hides the excluded categories of a widget, in the list and in the dropdown.
  *
+ * With the hierarchy on, their sub-categories are hidden too.
+ *
  * @param array<string,mixed> $category_args Category query arguments.
  * @param array<string,mixed> $instance      Widget settings.
  * @return array<string,mixed>
@@ -138,6 +140,13 @@ function exclude_categories( $category_args, $instance = array() ) {
 	$existing = isset( $category_args['exclude'] ) ? wp_parse_id_list( $category_args['exclude'] ) : array();
 
 	$category_args['exclude'] = implode( ',', sanitize_term_ids( array_merge( $existing, (array) $instance['excluded_categories'] ) ) );
+
+	// WordPress hides sub-categories with their parent in the list. Do the same in the dropdown.
+	if ( ! empty( $category_args['hierarchical'] ) ) {
+		$existing_trees = isset( $category_args['exclude_tree'] ) ? wp_parse_id_list( $category_args['exclude_tree'] ) : array();
+
+		$category_args['exclude_tree'] = sanitize_term_ids( array_merge( $existing_trees, (array) $instance['excluded_categories'] ) );
+	}
 
 	return $category_args;
 }

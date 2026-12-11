@@ -5,8 +5,7 @@ Review of version 1.2.1 (July 2026), done on 11 December 2026.
 **In short:** the plugin's own code is clean and safe, but three things need a
 release soon. The included Freemius SDK has a known security problem, the
 widgets have not saved excluded terms since 1.2.0, and the settings page loses
-the first change. All three are fixed in version 1.3.0, which is ready in the
-pull request.
+the first change. All three are fixed in version 1.3.0.
 
 The WordPress.org forum and reviews page are empty, so no user has reported
 these problems. I found them by reading the code and then checked each one on a
@@ -18,7 +17,7 @@ Size: S = hours, M = a day or two, L = a week or more.
 
 | # | Problem | Why it matters | Size | Risk for existing sites |
 | --- | --- | --- | --- | --- |
-| 1 | **Freemius SDK 2.11.0 is old.** Version 2.13.5 fixes three security issues. [Freemius rates one as High](https://github.com/Freemius/wordpress-sdk/releases/tag/2.13.5): on a site that opted in, a visitor who is not logged in could plant a harmful admin notice. | Security. Freemius asks to update "as soon as possible". | S | Low. Official files, same settings. |
+| 1 | **Freemius SDK 2.11.0 is old.** Version 2.13.5 fixes three security issues. [Freemius rates one as High](https://github.com/Freemius/wordpress-sdk/releases/tag/2.13.5): on a site that opted in, a visitor who is not logged in could plant a harmful admin notice. | Security. Version 1.3.0 removes the SDK completely, see decision D. | M | Low. See "How Freemius was removed". |
 | 2 | **Widgets do not save excluded terms (since 1.2.0).** New choices were ignored. Saving an old Tag Cloud widget even deleted its excluded tags. On the block-based Widgets screen the list was missing. | It is the main feature of the widgets. 1.1.3 still worked. | M | Low. Stored data is not moved. Old widgets keep their list and look the same. See "How the widget fix works". |
 | 3 | **The first save in Settings was lost.** Switching a feature off the first time switched everything on again. | The settings page looked broken. | S | Low. Saved settings do not change. |
 | 4 | **The search in the widget list did nothing.** It said "No matching terms found" but still showed every term. In the Elementor editor the search was not loaded at all. | Hard to use on sites with many terms. | S | None |
@@ -27,7 +26,7 @@ Size: S = hours, M = a day or two, L = a week or more.
 | 7 | **Old block API version 2.** WordPress warns about it since 6.9, and Plugin Check reports it as an error. | Needed for the future editor. | S | Low. Tested on WordPress 5.8 and 7.2. |
 | 8 | **Accessibility of the list:** no group name, "no matches" was not announced, and Enter in the search could submit the form. | Screen readers and keyboard. | S | None |
 | 9 | **The block search sent a request for every key.** It now waits until typing stops. | Speed. | S | None |
-| 10 | **Readme:** "Tested up to" was 7.0. Freemius was described without links or details, which the plugin guidelines ask for. | Trust and guidelines. | S | None |
+| 10 | **Readme:** "Tested up to" was 7.0. It also said little about Freemius. That part is gone now. | Trust and guidelines. | S | None |
 | 11 | **Live Preview** showed a guide for version 1.1. It now opens a page with sample content and both blocks. | First impression. | S | None. It is only used on WordPress.org. |
 
 ### How the widget fix works
@@ -55,14 +54,37 @@ What users may notice:
 - Terms that a user excluded in 1.2.x were never saved, so they must choose them
   once more. The readme says so.
 
-## 2. Needs your decision
+### How Freemius was removed
 
-| # | Question | My advice | Size | Risk |
-| --- | --- | --- | --- | --- |
-| A | **Should the plugin delete its settings when it is deleted?** Today they stay in the database. Good practice is to clean up, but it cannot be undone. | Yes, but only the settings. Keep widgets, and the categories and tags of pages. | S | Medium: cannot be undone |
-| B | **Dropdown and sub-categories.** If you exclude a category, the list with hierarchy also hides its sub-categories, but the dropdown still shows them. | Make the dropdown do the same as the list, and say it in the changelog. | S | Medium: terms can disappear from a dropdown |
-| C | **Spacing fix for WordPress's own blocks.** The plugin also adds missing "px" to the normal Categories and Tag Cloud blocks, not only to its own. Users do not expect that. | Keep it for now. Later, limit it to the plugin's own blocks. | S | Medium: spacing can change |
-| D | **Do you still need Freemius?** It has no paid plan here. It is the biggest part of the plugin (about 200 of 212 files), it needs security updates, and new users see its opt-in screen before they can open the settings. | If you do not use its numbers or plan a paid version, remove it. | M | Low for sites. You lose the usage numbers. |
+The plugin has 18 files now instead of 212, and the zip is about 27 KB instead
+of 1 MB. New users see the settings at once, without the opt-in screen. Three
+things were needed so that existing sites are safe:
+
+- **Deleting the plugin.** When a user deactivated an older version, Freemius
+  asked WordPress to call it when the plugin is deleted. Without Freemius that
+  stops with a "critical error", and the plugin cannot be deleted. The small file
+  `uninstall.php` prevents this. It must stay in the plugin.
+- **Old scheduled tasks** of this plugin are removed.
+- **Other plugins with Freemius** on the same site keep working. Freemius shares
+  its newest copy between plugins, and that could be the one in this plugin. I
+  tested it with an older FooGallery: it changes to its own copy.
+
+Freemius also saved some data in the site's database (options that start with
+`fs_`, with the name and email address of people who agreed). Other plugins may
+use the same options, so the plugin does not delete them.
+
+In your Freemius account, the product and the people who agreed are still there.
+No new data comes from 1.3.0. Sites on older versions still send data until they
+update. Export or delete that data there when you are ready.
+
+## 2. Your decisions (11 December 2026)
+
+| # | Question | Decision | Status |
+| --- | --- | --- | --- |
+| A | Should the plugin delete its settings when it is deleted? | **No**, keep them. | Nothing to change. The settings stay. |
+| B | Should the dropdown also hide the sub-categories of an excluded category, like the list does? | **Yes** | In 1.3.0. Only when the hierarchy is on, the same as the list. |
+| C | Keep the spacing fix for WordPress's own Categories and Tag Cloud blocks? | **Keep it** | Nothing to change. |
+| D | Do you still need Freemius? | **Remove it** | In 1.3.0. |
 
 ## 3. Later releases
 
@@ -93,7 +115,7 @@ Small things to fix when you are there:
 - **Security of the plugin's own code:** output is escaped, input is cleaned, the
   settings page checks the user's rights and uses the WordPress form protection.
   There are no database queries, uploads or AJAX actions of its own. I found no
-  problem.
+  problem. Since 1.3.0 there is no third-party code in the plugin.
 - **PHPCS** with the WordPress rules and PHP 7.0 and newer: no errors.
 - **Plugin Check 2.2.0:** 5 errors in 1.2.1, none in 1.3.0. Four notices about
   the `exclude` argument stay. Excluding terms is what this plugin does.

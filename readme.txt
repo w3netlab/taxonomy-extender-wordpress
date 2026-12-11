@@ -69,7 +69,7 @@ No. Widgets saved with an older version keep their excluded terms, and you can s
 
 = I excluded a category. What happens to its sub-categories? =
 
-When the list shows the hierarchy, WordPress also hides the sub-categories of an excluded category. In the dropdown, and in a list without hierarchy, sub-categories stay visible until you exclude them too.
+When the hierarchy is shown, the sub-categories of an excluded category are hidden too, in the list and in the dropdown. Without the hierarchy, sub-categories stay visible until you exclude them too.
 
 = Can I disable categories or tags for pages? =
 
@@ -107,13 +107,16 @@ Report security bugs through the Patchstack Vulnerability Disclosure Program. Th
 
 = 1.3.0 =
 * **Security:**
-  * Updated the Freemius SDK from 2.11.0 to 2.13.5, which fixes three security issues in the SDK. Please update.
+  * Removed the Freemius SDK. The version in 1.2.1 and older has known security issues. Please update.
+  * The plugin no longer asks for or sends usage data.
 * **Bug Fix:**
   * Excluded terms in the Enhanced Categories and Enhanced Tag Cloud widgets are saved again. Versions 1.2.0 and 1.2.1 ignored new choices, and saving a Tag Cloud widget removed the old ones.
   * The enhanced widgets are now really separate from the WordPress widgets. Widgets saved with older versions keep working and keep their excluded terms.
   * The first save of Settings > Taxonomy Extender no longer switches every feature on again.
   * The search in the widget exclusion list now hides terms that do not match, also in the Elementor editor.
   * Category names with "&" are shown correctly in the block settings.
+* **Changed:**
+  * When the hierarchy is shown, the category dropdown now also hides the sub-categories of an excluded category, like the list already did.
 * **Improved:**
   * Sub-categories are listed below their parent category in the exclusion lists.
   * The default block titles "Categories" and "Tags" can be translated.
@@ -173,30 +176,16 @@ Report security bugs through the Patchstack Vulnerability Disclosure Program. Th
   * Added category and tag support to pages.
   * Added enhanced Tag Cloud and Categories widgets.
 
-== External services ==
+== Privacy ==
 
-This plugin includes the Freemius SDK, which can connect to Freemius (freemius.com), a service that helps us understand how the plugin is used and send you updates by email.
+This plugin does not collect data, does not use outside services, and does not set cookies.
 
-**Nothing is sent unless you agree.** After activation, an administrator is asked for permission. If you choose "Skip", nothing is sent and the plugin works the same.
-
-If you choose "Allow & Continue", this is sent to Freemius when you agree, and again when it changes:
-
-* your name and email address
-* your site address, site title, and site language
-* the versions of WordPress, PHP, the plugin, and the SDK
-* whether the plugin is active, deactivated, or deleted
-* a list of your plugins and themes, unless you switch this off on the same screen
-
-You can stop this at any time with the "Opt Out" link on the Plugins screen.
-
-When you deactivate the plugin, a short form asks for the reason. You can skip it. If you answer it and later delete the plugin, your answer is sent to Freemius. Your name, email address, and site details are sent with it, unless you tick "Anonymous feedback".
-
-Freemius: [terms of service](https://freemius.com/terms/), [privacy policy](https://freemius.com/privacy/).
+Versions 1.1.0 to 1.2.1 asked for permission to share usage data with Freemius. Version 1.3.0 removed this.
 
 == Upgrade Notice ==
 
 = 1.3.0 =
-Security update of the included Freemius SDK. Also repairs saving excluded terms in the widgets and saving the plugin settings. Please check your widgets once after updating.
+Security update: removes the Freemius SDK. Also repairs saving excluded terms in the widgets and saving the plugin settings. Please check your widgets once after updating.
 
 == License ==
 

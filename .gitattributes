@@ -5,6 +5,3 @@
 *.png binary
 *.gif binary
 *.zip binary
-
-# The Freemius SDK is other people's code: keep its bytes exactly as released.
-vendor/freemius/** -text linguist-vendored

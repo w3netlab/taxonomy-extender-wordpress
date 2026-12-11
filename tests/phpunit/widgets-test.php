@@ -296,6 +296,44 @@ class Taxext_Widgets_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * With the hierarchy on, sub-categories are hidden with their parent.
+	 *
+	 * The dropdown and the list must do the same, and without the hierarchy
+	 * only the chosen category is hidden.
+	 */
+	public function test_sub_categories_are_hidden_with_their_parent() {
+		$child = self::factory()->category->create(
+			array(
+				'name'   => 'Child',
+				'parent' => $this->categories['Secret'],
+			)
+		);
+		self::factory()->post->create( array( 'post_category' => array( $child ) ) );
+
+		foreach ( array( 'taxext_custom_categories', 'categories' ) as $id_base ) {
+			foreach ( array( 0, 1 ) as $dropdown ) {
+				foreach ( array( 0, 1 ) as $hierarchical ) {
+					$output = $this->render_widget(
+						$id_base,
+						array(
+							'title'               => 'T',
+							'dropdown'            => $dropdown,
+							'hierarchical'        => $hierarchical,
+							'excluded_categories' => array( $this->categories['Secret'] ),
+						)
+					);
+					$case   = "$id_base dropdown=$dropdown hierarchical=$hierarchical";
+
+					$this->assertStringContainsString( 'Fruit', $output, $case );
+					$this->assertStringNotContainsString( 'Secret', $output, $case );
+					$is_listed = false !== strpos( $output, 'Child' );
+					$this->assertSame( ! $hierarchical, $is_listed, $case );
+				}
+			}
+		}
+	}
+
+	/**
 	 * One widget's exclusions do not change another widget.
 	 */
 	public function test_exclusions_stay_in_their_own_widget() {
