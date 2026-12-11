@@ -27,8 +27,8 @@ Set-Location "$HOME\source\repos\taxonomy-extender-wordpress"
 git switch main && git pull
 ```
 
-In `readme.txt`, add the date to the changelog title, for example
-`= 1.3.0 - 2026-12-15 =`, and commit it.
+In `readme.txt`, check the date in the changelog title, for example
+`= 1.3.0 - 2026-12-11 =`. Change and commit it if you publish on another day.
 
 ## 2. Build the plugin
 
