@@ -105,7 +105,7 @@ Report security bugs through the Patchstack Vulnerability Disclosure Program. Th
 
 == Changelog ==
 
-= 1.3.0 =
+= 1.3.0 - 2026-12-11 =
 * **Security:**
   * Removed the Freemius SDK. The version in 1.2.1 and older has known security issues. Please update.
   * The plugin no longer asks for or sends usage data.
