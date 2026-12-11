@@ -7,10 +7,12 @@
  * Author URI: https://w3netlab.com/
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Version: 1.2.1
+ * Version: 1.3.0
  * Requires at least: 5.8
  * Requires PHP: 7.0
  * Text Domain: taxonomy-extender
+ *
+ * @package TaxonomyExtender
  */
 
 namespace TaxonomyExtender;
@@ -20,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'TAXEXT_VERSION' ) ) {
-	define( 'TAXEXT_VERSION', '1.2.1' );
+	define( 'TAXEXT_VERSION', '1.3.0' );
 }
 
 if ( ! defined( 'TAXEXT_FILE' ) ) {
@@ -35,12 +37,12 @@ if ( ! defined( 'TAXEXT_URL' ) ) {
 	define( 'TAXEXT_URL', plugin_dir_url( __FILE__ ) );
 }
 
-/**
- * Returns the Freemius SDK instance.
- *
- * @return \Freemius
- */
 if ( ! function_exists( __NAMESPACE__ . '\\taxext_freemius' ) ) {
+	/**
+	 * Returns the Freemius SDK instance.
+	 *
+	 * @return \Freemius
+	 */
 	function taxext_freemius() {
 		global $taxext_freemius;
 
@@ -75,6 +77,7 @@ if ( ! function_exists( __NAMESPACE__ . '\\taxext_freemius' ) ) {
 
 require_once TAXEXT_DIR . 'modules/settings.php';
 require_once TAXEXT_DIR . 'modules/term-selector.php';
+require_once TAXEXT_DIR . 'modules/widget-exclusions.php';
 require_once TAXEXT_DIR . 'modules/category-tag-support.php';
 require_once TAXEXT_DIR . 'modules/enhanced-categories-widget.php';
 require_once TAXEXT_DIR . 'modules/enhanced-tag-cloud-widget.php';

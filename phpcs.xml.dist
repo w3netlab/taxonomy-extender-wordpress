@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<ruleset name="Taxonomy Extender">
+	<description>WordPress coding standards and PHP compatibility for the plugin's own code.</description>
+
+	<file>taxonomy-extender.php</file>
+	<file>modules</file>
+	<file>tests/phpunit</file>
+
+	<arg name="extensions" value="php"/>
+	<arg value="sp"/>
+
+	<config name="minimum_wp_version" value="5.8"/>
+	<config name="testVersion" value="7.0-"/>
+
+	<rule ref="WordPress-Extra"/>
+	<rule ref="WordPress-Docs"/>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<!-- The widget files keep their published names. -->
+	<rule ref="WordPress.Files.FileName">
+		<exclude-pattern>modules/*</exclude-pattern>
+		<exclude-pattern>tests/*</exclude-pattern>
+	</rule>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="taxonomy-extender"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="taxext"/>
+				<element value="TaxonomyExtender"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

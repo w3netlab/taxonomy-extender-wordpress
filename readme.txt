@@ -2,8 +2,8 @@
 Contributors: w3netlab
 Tags: taxonomy, categories, tags, pages, widgets
 Requires at least: 5.8
-Tested up to: 7.0
-Stable tag: 1.2.1
+Tested up to: 7.2
+Stable tag: 1.3.0
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -55,13 +55,21 @@ Add categories and tags to pages and display enhanced category and tag widgets o
 3. Enable the taxonomy, archive, widget, and block features you want.
 4. Edit a page to assign categories or tags.
 5. Add an **Enhanced Categories** or **Enhanced Tag Cloud** block in the Block Editor, Site Editor, or block-based Widgets screen.
-6. For classic widget areas, add the corresponding enhanced widget under **Appearance > Widgets**.
+6. On the classic Widgets screen, in the Customizer, or in a page builder that supports WordPress widgets, use the **Enhanced Categories** or **Enhanced Tag Cloud** widget.
 
 == Frequently Asked Questions ==
 
 = Does the plugin remove the original WordPress widgets? =
 
-No. Version 1.2.0 registers the enhanced widgets alongside the original WordPress Categories and Tag Cloud widgets.
+No. The enhanced widgets are listed next to the original WordPress Categories and Tag Cloud widgets.
+
+= I excluded terms in a widget with an older version. Do I have to do it again? =
+
+No. Widgets saved with an older version keep their excluded terms, and you can still change them in the same widget. Versions 1.2.0 and 1.2.1 did not save new choices, so please check your widgets once after updating to 1.3.0.
+
+= I excluded a category. What happens to its sub-categories? =
+
+When the list shows the hierarchy, WordPress also hides the sub-categories of an excluded category. In the dropdown, and in a list without hierarchy, sub-categories stay visible until you exclude them too.
 
 = Can I disable categories or tags for pages? =
 
@@ -81,7 +89,7 @@ The selector loads up to 100 terms at once. Use its search field to find additio
 
 = Is this plugin compatible with custom taxonomies and custom post types? =
 
-Version 1.2.0 focuses on the default Categories and Tags taxonomies and the Page post type. Broader custom post type and taxonomy selection is planned for a future release.
+The plugin focuses on the default Categories and Tags taxonomies and the Page post type. The Enhanced Tag Cloud widget can also show other public taxonomies.
 
 = How can I report security bugs? =
 
@@ -96,6 +104,24 @@ Report security bugs through the Patchstack Vulnerability Disclosure Program. Th
 3. Categories and Tags on the Page editing screen.
 
 == Changelog ==
+
+= 1.3.0 =
+* **Security:**
+  * Updated the Freemius SDK from 2.11.0 to 2.13.5, which fixes three security issues in the SDK. Please update.
+* **Bug Fix:**
+  * Excluded terms in the Enhanced Categories and Enhanced Tag Cloud widgets are saved again. Versions 1.2.0 and 1.2.1 ignored new choices, and saving a Tag Cloud widget removed the old ones.
+  * The enhanced widgets are now really separate from the WordPress widgets. Widgets saved with older versions keep working and keep their excluded terms.
+  * The first save of Settings > Taxonomy Extender no longer switches every feature on again.
+  * The search in the widget exclusion list now hides terms that do not match, also in the Elementor editor.
+  * Category names with "&" are shown correctly in the block settings.
+* **Improved:**
+  * Sub-categories are listed below their parent category in the exclusion lists.
+  * The default block titles "Categories" and "Tags" can be translated.
+  * The exclusion list works better with screen readers and the keyboard.
+  * The block search sends fewer requests while you type.
+  * The blocks use block API version 3.
+* **Compatibility:**
+  * Tested with WordPress 7.2.
 
 = 1.2.1 - 2026-07-22 =
 * **Bug Fix:**
@@ -147,9 +173,30 @@ Report security bugs through the Patchstack Vulnerability Disclosure Program. Th
   * Added category and tag support to pages.
   * Added enhanced Tag Cloud and Categories widgets.
 
-== Privacy ==
+== External services ==
 
-The plugin includes the Freemius SDK for optional opt-in usage insights. Users are shown the relevant consent interface before data is collected. See the Freemius privacy information presented during opt-in for details.
+This plugin includes the Freemius SDK, which can connect to Freemius (freemius.com), a service that helps us understand how the plugin is used and send you updates by email.
+
+**Nothing is sent unless you agree.** After activation, an administrator is asked for permission. If you choose "Skip", nothing is sent and the plugin works the same.
+
+If you choose "Allow & Continue", this is sent to Freemius when you agree, and again when it changes:
+
+* your name and email address
+* your site address, site title, and site language
+* the versions of WordPress, PHP, the plugin, and the SDK
+* whether the plugin is active, deactivated, or deleted
+* a list of your plugins and themes, unless you switch this off on the same screen
+
+You can stop this at any time with the "Opt Out" link on the Plugins screen.
+
+When you deactivate the plugin, a short form asks for the reason. You can skip it. If you answer it and later delete the plugin, your answer is sent to Freemius. Your name, email address, and site details are sent with it, unless you tick "Anonymous feedback".
+
+Freemius: [terms of service](https://freemius.com/terms/), [privacy policy](https://freemius.com/privacy/).
+
+== Upgrade Notice ==
+
+= 1.3.0 =
+Security update of the included Freemius SDK. Also repairs saving excluded terms in the widgets and saving the plugin settings. Please check your widgets once after updating.
 
 == License ==
 

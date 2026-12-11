@@ -25,6 +25,8 @@
 	var Notice = wp.components.Notice;
 	var ServerSideRender = wp.serverSideRender.ServerSideRender || wp.serverSideRender;
 	var useSelect = wp.data.useSelect;
+	var decodeEntities = wp.htmlEntities.decodeEntities;
+	var SEARCH_DELAY = 300;
 
 	function uniqueIds( values ) {
 		return values.filter( function ( value, index, array ) {
@@ -149,6 +151,38 @@
 		return depth;
 	}
 
+	/**
+	 * Puts every term directly below its parent and keeps the order otherwise.
+	 * Terms whose parent is not in the list are treated as top-level terms.
+	 */
+	function sortTermsByHierarchy( terms, termMap ) {
+		var children = {};
+		var sorted = [];
+		var added = {};
+
+		function add( term ) {
+			if ( added[ term.id ] ) {
+				return;
+			}
+			added[ term.id ] = true;
+			sorted.push( term );
+			( children[ term.id ] || [] ).forEach( add );
+		}
+
+		terms.forEach( function ( term ) {
+			var parent = termMap[ term.parent ] ? term.parent : 0;
+			children[ parent ] = children[ parent ] || [];
+			children[ parent ].push( term );
+		} );
+
+		( children[0] || [] ).forEach( add );
+
+		// Terms in a broken parent loop are never reached above. List them last.
+		terms.forEach( add );
+
+		return sorted;
+	}
+
 	function TermSelector( props ) {
 		var taxonomy = props.taxonomy;
 		var selected = props.selected || [];
@@ -157,6 +191,9 @@
 		var searchState = useState( '' );
 		var search = searchState[0];
 		var setSearch = searchState[1];
+		var requestState = useState( '' );
+		var requestedSearch = requestState[0];
+		var setRequestedSearch = requestState[1];
 		var query = useMemo( function () {
 			var request = {
 				context: 'view',
@@ -166,11 +203,22 @@
 				per_page: 100
 			};
 
-			if ( search.trim() ) {
-				request.search = search.trim();
+			if ( requestedSearch ) {
+				request.search = requestedSearch;
 			}
 
 			return request;
+		}, [ requestedSearch ] );
+
+		// Wait until typing stops, so that not every key sends a request.
+		useEffect( function () {
+			var timer = setTimeout( function () {
+				setRequestedSearch( search.trim() );
+			}, SEARCH_DELAY );
+
+			return function () {
+				clearTimeout( timer );
+			};
 		}, [ search ] );
 
 		var terms = useSelect( function ( select ) {
@@ -181,6 +229,7 @@
 		( terms || [] ).forEach( function ( term ) {
 			termMap[ term.id ] = term;
 		} );
+		var listedTerms = hierarchical ? sortTermsByHierarchy( terms || [], termMap ) : terms || [];
 
 		function toggleTerm( termId, checked ) {
 			var next = selected.slice();
@@ -217,7 +266,7 @@
 				el(
 					'div',
 					{ className: 'taxext-block-term-selector__list' },
-					terms.map( function ( term ) {
+					listedTerms.map( function ( term ) {
 						var depth = hierarchical ? termDepth( term, termMap ) : 0;
 						return el(
 							'div',
@@ -227,7 +276,7 @@
 								style: { paddingLeft: ( depth * 16 ) + 'px' }
 							},
 							el( CheckboxControl, {
-								label: term.name + ' (' + term.count + ')',
+								label: decodeEntities( term.name ) + ' (' + term.count + ')',
 								checked: selected.indexOf( Number( term.id ) ) !== -1,
 								onChange: function ( checked ) {
 									toggleTerm( Number( term.id ), checked );
@@ -378,6 +427,7 @@
 					} ),
 					el( RangeControl, {
 						label: __( 'Maximum tags', 'taxonomy-extender' ),
+						help: __( 'Choose 0 to show all tags.', 'taxonomy-extender' ),
 						value: attributes.number,
 						min: 0,
 						max: 100,
@@ -391,7 +441,7 @@
 						onChange: function ( value ) {
 							setAttributes( {
 								smallest: value,
-								largest: Math.max( value, attributes.largest )
+								largest: Math.max( value || 0, attributes.largest )
 							} );
 						}
 					} ),

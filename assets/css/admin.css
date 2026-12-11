@@ -33,6 +33,11 @@
 	padding: 5px 6px 5px calc(6px + (var(--taxext-term-depth, 0) * 14px));
 }
 
+/* "display: flex" above would otherwise show terms that the search has hidden. */
+.taxext-term-selector__item[hidden] {
+	display: none;
+}
+
 .taxext-term-selector__item:hover {
 	background: #f0f0f1;
 }

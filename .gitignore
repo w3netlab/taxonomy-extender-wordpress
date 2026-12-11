@@ -26,3 +26,6 @@
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# The Freemius SDK downloads this file while the plugin runs
+/vendor/freemius/assets/img/taxonomy-extender.png

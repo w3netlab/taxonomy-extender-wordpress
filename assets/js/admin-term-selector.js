@@ -33,6 +33,13 @@
 		}
 	} );
 
+	// Enter in the search field must not submit the widget form.
+	document.addEventListener( 'keydown', function ( event ) {
+		if ( event.key === 'Enter' && event.target.matches && event.target.matches( '[data-taxext-term-search]' ) ) {
+			event.preventDefault();
+		}
+	} );
+
 	document.addEventListener( 'click', function ( event ) {
 		var selector = getSelector( event.target );
 
