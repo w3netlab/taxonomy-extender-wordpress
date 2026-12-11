@@ -28,6 +28,7 @@ function register_blocks() {
 			'wp-data',
 			'wp-element',
 			'wp-hooks',
+			'wp-html-entities',
 			'wp-i18n',
 			'wp-server-side-render',
 		),
@@ -165,6 +166,25 @@ function get_heading_level( $value ) {
 }
 
 /**
+ * Returns the block title.
+ *
+ * WordPress does not store a title that equals the English default from
+ * block.json, so the default is translated here.
+ *
+ * @param array<string,mixed> $attributes         Block attributes.
+ * @param string              $default_title      Default title from block.json.
+ * @param string              $translated_default Translated default title.
+ * @return string
+ */
+function get_title( $attributes, $default_title, $translated_default ) {
+	if ( ! isset( $attributes['title'] ) || $default_title === $attributes['title'] ) {
+		return $translated_default;
+	}
+
+	return sanitize_text_field( $attributes['title'] );
+}
+
+/**
  * Renders a block heading.
  *
  * @param string $title Title.
@@ -202,7 +222,7 @@ function normalize_term_ids( $ids ) {
  * @return string
  */
 function render_categories_block( $attributes ) {
-	$title         = isset( $attributes['title'] ) ? sanitize_text_field( $attributes['title'] ) : __( 'Categories', 'taxonomy-extender' );
+	$title         = get_title( $attributes, 'Categories', __( 'Categories', 'taxonomy-extender' ) );
 	$heading_level = isset( $attributes['headingLevel'] ) ? get_heading_level( $attributes['headingLevel'] ) : 2;
 	$dropdown      = ! empty( $attributes['displayAsDropdown'] );
 	$show_count    = ! empty( $attributes['showCount'] );
@@ -230,13 +250,13 @@ function render_categories_block( $attributes ) {
 			array_merge(
 				$query_args,
 				array(
-					'echo'             => 0,
-					'id'               => $select_id,
-					'name'             => 'cat',
-					'class'            => 'taxext-categories-block__select',
-					'show_option_none' => __( 'Select category', 'taxonomy-extender' ),
+					'echo'              => 0,
+					'id'                => $select_id,
+					'name'              => 'cat',
+					'class'             => 'taxext-categories-block__select',
+					'show_option_none'  => __( 'Select category', 'taxonomy-extender' ),
 					'option_none_value' => '',
-					'value_field'      => 'term_id',
+					'value_field'       => 'term_id',
 				)
 			)
 		);
@@ -284,7 +304,7 @@ function render_categories_block( $attributes ) {
  * @return string
  */
 function render_tag_cloud_block( $attributes ) {
-	$title         = isset( $attributes['title'] ) ? sanitize_text_field( $attributes['title'] ) : __( 'Tags', 'taxonomy-extender' );
+	$title         = get_title( $attributes, 'Tags', __( 'Tags', 'taxonomy-extender' ) );
 	$heading_level = isset( $attributes['headingLevel'] ) ? get_heading_level( $attributes['headingLevel'] ) : 2;
 	$show_count    = ! empty( $attributes['showCount'] );
 	$number        = isset( $attributes['number'] ) ? min( 100, max( 0, absint( $attributes['number'] ) ) ) : 45;
