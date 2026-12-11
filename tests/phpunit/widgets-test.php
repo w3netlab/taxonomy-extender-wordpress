@@ -327,6 +327,16 @@ class Taxext_Widgets_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Where the block is available, the widget is not offered a second time.
+	 */
+	public function test_widgets_are_not_offered_next_to_their_block() {
+		update_option( 'taxext_settings', array( 'enable_tag_cloud_block' => 0 ) );
+		$hidden = apply_filters( 'widget_types_to_hide_from_legacy_widget_block', array( 'pages' ) );
+
+		$this->assertSame( array( 'pages', 'taxext_custom_categories' ), $hidden );
+	}
+
+	/**
 	 * WordPress widgets that never had exclusions are left alone.
 	 */
 	public function test_plain_core_widgets_are_untouched() {

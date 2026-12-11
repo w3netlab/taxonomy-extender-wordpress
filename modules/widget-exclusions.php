@@ -209,3 +209,25 @@ function save_core_widget_exclusions( $instance, $new_instance, $old_instance, $
 	return $instance;
 }
 add_filter( 'widget_update_callback', __NAMESPACE__ . '\\save_core_widget_exclusions', 10, 4 );
+
+/**
+ * Offers only the block where both the widget and the block could be added.
+ *
+ * WordPress does the same for its own widgets. Saved widgets can still be
+ * edited, and the classic Widgets screen still offers the widgets.
+ *
+ * @param string[] $widget_types Widget types that are not offered as a block.
+ * @return string[]
+ */
+function hide_widgets_that_have_a_block( $widget_types ) {
+	if ( is_enabled( 'enable_categories_block' ) ) {
+		$widget_types[] = 'taxext_custom_categories';
+	}
+
+	if ( is_enabled( 'enable_tag_cloud_block' ) ) {
+		$widget_types[] = 'taxext_custom_tag_cloud';
+	}
+
+	return $widget_types;
+}
+add_filter( 'widget_types_to_hide_from_legacy_widget_block', __NAMESPACE__ . '\\hide_widgets_that_have_a_block' );
