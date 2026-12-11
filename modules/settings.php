@@ -218,25 +218,26 @@ function render_settings_page() {
 }
 
 /**
- * Enqueues settings and classic-widget selector assets.
+ * Enqueues the styles and the search script of the exclusion list.
+ *
+ * Used in the Customizer, and in the Elementor editor, which shows the same
+ * widget forms.
+ */
+function enqueue_selector_assets() {
+	wp_enqueue_style( 'taxext-admin', TAXEXT_URL . 'assets/css/admin.css', array(), TAXEXT_VERSION );
+	wp_enqueue_script( 'taxext-admin-term-selector', TAXEXT_URL . 'assets/js/admin-term-selector.js', array(), TAXEXT_VERSION, true );
+}
+add_action( 'customize_controls_enqueue_scripts', __NAMESPACE__ . '\\enqueue_selector_assets' );
+add_action( 'elementor/editor/after_enqueue_scripts', __NAMESPACE__ . '\\enqueue_selector_assets' );
+
+/**
+ * Enqueues the assets on the settings page and the Widgets screen.
  *
  * @param string $hook_suffix Current admin screen hook.
  */
 function enqueue_admin_assets( $hook_suffix ) {
-	if ( ! in_array( $hook_suffix, array( 'settings_page_taxonomy-extender', 'widgets.php' ), true ) ) {
-		return;
+	if ( in_array( $hook_suffix, array( 'settings_page_taxonomy-extender', 'widgets.php' ), true ) ) {
+		enqueue_selector_assets();
 	}
-
-	wp_enqueue_style( 'taxext-admin', TAXEXT_URL . 'assets/css/admin.css', array(), TAXEXT_VERSION );
-	wp_enqueue_script( 'taxext-admin-term-selector', TAXEXT_URL . 'assets/js/admin-term-selector.js', array(), TAXEXT_VERSION, true );
 }
 add_action( 'admin_enqueue_scripts', __NAMESPACE__ . '\\enqueue_admin_assets' );
-
-/**
- * Enqueues selector assets in the Customizer widgets panel.
- */
-function enqueue_customizer_assets() {
-	wp_enqueue_style( 'taxext-admin', TAXEXT_URL . 'assets/css/admin.css', array(), TAXEXT_VERSION );
-	wp_enqueue_script( 'taxext-admin-term-selector', TAXEXT_URL . 'assets/js/admin-term-selector.js', array(), TAXEXT_VERSION, true );
-}
-add_action( 'customize_controls_enqueue_scripts', __NAMESPACE__ . '\\enqueue_customizer_assets' );
