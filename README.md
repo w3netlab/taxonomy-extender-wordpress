@@ -18,6 +18,7 @@ working on the code.
 | `modules/category-tag-support.php` | Categories and tags on pages, pages in archives |
 | `modules/enhanced-*-widget.php` | The two classic widgets |
 | `modules/term-selector.php` | The searchable "exclude" list in the widgets |
+| `modules/widget-exclusions.php` | Hides the excluded terms, and supports widgets saved up to version 1.2.1 |
 | `modules/blocks.php`, `blocks/`, `assets/` | The two blocks and their scripts and styles |
 | `vendor/freemius/` | Freemius SDK. Other people's code: do not edit, only replace with a new release |
 | `.wordpress-org/` | Banner, icon, screenshots and Live Preview (SVN `assets/`) |
@@ -27,3 +28,47 @@ working on the code.
 The first commit is version 1.2.1 exactly as published, tagged `1.2.1`.
 WordPress.org is still the place where releases are published. Pushing to GitHub
 does not publish anything.
+
+## Work on it
+
+You need Docker Desktop, Node, PHP and Composer. Install the tools once:
+
+```powershell
+composer install && npm install
+```
+
+Start a local WordPress at <http://localhost:8898> (user `admin`, password
+`password`):
+
+```powershell
+npm run env:start
+```
+
+Check the coding standards:
+
+```powershell
+php dev-vendor/bin/phpcs -q --standard=phpcs.xml.dist
+```
+
+Run the tests. They use a second WordPress at port 8899, start it first:
+
+```powershell
+npm run test:start
+```
+
+```powershell
+npm run test:php
+```
+
+Stop both:
+
+```powershell
+npm run env:stop && npm run test:stop
+```
+
+GitHub runs the same checks for every pull request.
+
+## More
+
+- [Improvement plan](docs/improvement-plan.md)
+- [How to publish a release](docs/release.md)
