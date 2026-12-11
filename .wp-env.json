@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/wp-env.json",
+	"testsEnvironment": false,
+	"port": 8898,
+	"mappings": {
+		"wp-content/plugins/taxonomy-extender": "."
+	},
+	"lifecycleScripts": {
+		"afterStart": "npx @wordpress/env run cli wp plugin activate taxonomy-extender"
+	},
+	"config": {
+		"WP_DEBUG": true,
+		"WP_DEBUG_LOG": true,
+		"WP_DEBUG_DISPLAY": false,
+		"SCRIPT_DEBUG": true
+	}
+}
