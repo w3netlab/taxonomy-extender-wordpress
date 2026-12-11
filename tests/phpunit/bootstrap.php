@@ -12,6 +12,7 @@ if ( ! file_exists( $taxext_tests_dir . '/includes/functions.php' ) ) {
 	exit( 1 );
 }
 
+// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Name set by WordPress.
 define( 'WP_TESTS_PHPUNIT_POLYFILLS_PATH', dirname( __DIR__, 2 ) . '/dev-vendor/yoast/phpunit-polyfills' );
 
 require_once $taxext_tests_dir . '/includes/functions.php';

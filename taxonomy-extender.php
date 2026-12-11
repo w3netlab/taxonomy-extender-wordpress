@@ -11,6 +11,8 @@
  * Requires at least: 5.8
  * Requires PHP: 7.0
  * Text Domain: taxonomy-extender
+ *
+ * @package TaxonomyExtender
  */
 
 namespace TaxonomyExtender;
@@ -35,12 +37,12 @@ if ( ! defined( 'TAXEXT_URL' ) ) {
 	define( 'TAXEXT_URL', plugin_dir_url( __FILE__ ) );
 }
 
-/**
- * Returns the Freemius SDK instance.
- *
- * @return \Freemius
- */
 if ( ! function_exists( __NAMESPACE__ . '\\taxext_freemius' ) ) {
+	/**
+	 * Returns the Freemius SDK instance.
+	 *
+	 * @return \Freemius
+	 */
 	function taxext_freemius() {
 		global $taxext_freemius;
 
@@ -75,6 +77,7 @@ if ( ! function_exists( __NAMESPACE__ . '\\taxext_freemius' ) ) {
 
 require_once TAXEXT_DIR . 'modules/settings.php';
 require_once TAXEXT_DIR . 'modules/term-selector.php';
+require_once TAXEXT_DIR . 'modules/widget-exclusions.php';
 require_once TAXEXT_DIR . 'modules/category-tag-support.php';
 require_once TAXEXT_DIR . 'modules/enhanced-categories-widget.php';
 require_once TAXEXT_DIR . 'modules/enhanced-tag-cloud-widget.php';

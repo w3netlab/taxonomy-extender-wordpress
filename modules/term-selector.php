@@ -14,8 +14,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Calculates the depth of a hierarchical term.
  *
- * @param \WP_Term           $term     Current term.
- * @param array<int,WP_Term> $term_map Terms indexed by ID.
+ * @param \WP_Term            $term     Current term.
+ * @param array<int,\WP_Term> $term_map Terms indexed by ID.
  * @return int
  */
 function get_term_depth( $term, $term_map ) {
@@ -33,14 +33,58 @@ function get_term_depth( $term, $term_map ) {
 }
 
 /**
+ * Puts every term directly below its parent and keeps the order otherwise.
+ *
+ * Terms whose parent is not in the list are treated as top-level terms.
+ *
+ * @param \WP_Term[] $terms Terms.
+ * @return \WP_Term[]
+ */
+function sort_terms_by_hierarchy( $terms ) {
+	$term_ids = array();
+	$children = array();
+	$sorted   = array();
+
+	foreach ( $terms as $term ) {
+		$term_ids[ (int) $term->term_id ] = true;
+	}
+
+	foreach ( $terms as $term ) {
+		$parent_id                = isset( $term_ids[ (int) $term->parent ] ) ? (int) $term->parent : 0;
+		$children[ $parent_id ][] = $term;
+	}
+
+	$stack = isset( $children[0] ) ? array_reverse( $children[0] ) : array();
+
+	while ( $stack ) {
+		$term               = array_pop( $stack );
+		$term_id            = (int) $term->term_id;
+		$sorted[ $term_id ] = $term;
+
+		if ( isset( $children[ $term_id ] ) ) {
+			$stack = array_merge( $stack, array_reverse( $children[ $term_id ] ) );
+		}
+	}
+
+	// Terms in a broken parent loop are never reached above. List them last.
+	foreach ( $terms as $term ) {
+		if ( ! isset( $sorted[ (int) $term->term_id ] ) ) {
+			$sorted[ (int) $term->term_id ] = $term;
+		}
+	}
+
+	return array_values( $sorted );
+}
+
+/**
  * Renders a searchable checkbox list for a widget field.
  *
- * @param \WP_Widget          $widget      Widget instance.
- * @param string              $field_name  Instance field name.
- * @param array<int,WP_Term>|\WP_Error $terms Terms or error.
- * @param array<int,mixed>    $selected    Selected term IDs.
- * @param string              $label       Field label.
- * @param bool                $hierarchical Whether terms are hierarchical.
+ * @param \WP_Widget           $widget       Widget instance.
+ * @param string               $field_name   Instance field name.
+ * @param \WP_Term[]|\WP_Error $terms        Terms or error.
+ * @param array<int,mixed>     $selected     Selected term IDs.
+ * @param string               $label        Field label.
+ * @param bool                 $hierarchical Whether terms are hierarchical.
  */
 function render( $widget, $field_name, $terms, $selected, $label, $hierarchical = false ) {
 	$selected = array_values( array_unique( array_map( 'absint', (array) $selected ) ) );
@@ -57,9 +101,19 @@ function render( $widget, $field_name, $terms, $selected, $label, $hierarchical 
 	foreach ( $terms as $term ) {
 		$term_map[ (int) $term->term_id ] = $term;
 	}
+
+	if ( $hierarchical ) {
+		$terms = sort_terms_by_hierarchy( $terms );
+	}
+
+	/*
+	 * Browsers send nothing when no box is ticked. The extra "0" tells
+	 * "nothing excluded" apart from a form without this list.
+	 */
 	?>
-	<div class="taxext-term-selector" data-taxext-term-selector>
-		<p><strong><?php echo esc_html( $label ); ?></strong></p>
+	<div class="taxext-term-selector" data-taxext-term-selector role="group" aria-labelledby="<?php echo esc_attr( $field_id ); ?>-label">
+		<input type="hidden" name="<?php echo esc_attr( $widget->get_field_name( $field_name ) ); ?>[]" value="0" />
+		<p><strong id="<?php echo esc_attr( $field_id ); ?>-label"><?php echo esc_html( $label ); ?></strong></p>
 		<p>
 			<label class="screen-reader-text" for="<?php echo esc_attr( $field_id ); ?>-search"><?php esc_html_e( 'Search terms', 'taxonomy-extender' ); ?></label>
 			<input type="search" class="widefat" id="<?php echo esc_attr( $field_id ); ?>-search" data-taxext-term-search placeholder="<?php esc_attr_e( 'Search terms…', 'taxonomy-extender' ); ?>" />
@@ -80,7 +134,7 @@ function render( $widget, $field_name, $terms, $selected, $label, $hierarchical 
 						<span><?php echo esc_html( $term->name ); ?> <small>(<?php echo esc_html( number_format_i18n( $term->count ) ); ?>)</small></span>
 					</label>
 				<?php endforeach; ?>
-				<p class="taxext-term-selector__empty" data-taxext-term-empty hidden><?php esc_html_e( 'No matching terms found.', 'taxonomy-extender' ); ?></p>
+				<div role="status"><p class="taxext-term-selector__empty" data-taxext-term-empty hidden><?php esc_html_e( 'No matching terms found.', 'taxonomy-extender' ); ?></p></div>
 			<?php endif; ?>
 		</div>
 		<?php if ( ! empty( $terms ) ) : ?>

@@ -7,9 +7,11 @@
 
 namespace TaxonomyExtender\Modules\EnhancedCategoriesWidget;
 
+use WP_Widget;
 use WP_Widget_Categories;
 use function TaxonomyExtender\Modules\Settings\is_enabled;
-use function TaxonomyExtender\Modules\TermSelector\render as render_term_selector;
+use function TaxonomyExtender\Modules\WidgetExclusions\get_updated_exclusions;
+use function TaxonomyExtender\Modules\WidgetExclusions\render_category_exclusions;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -35,16 +37,19 @@ function register_widget_class() {
 
 			/**
 			 * Sets up the widget.
+			 *
+			 * The parent constructor takes no arguments and would register the
+			 * WordPress "categories" ID again, so it is skipped on purpose.
 			 */
 			public function __construct() {
 				$widget_ops = array(
-					'classname'                   => 'taxext_custom_categories_widget',
+					'classname'                   => 'widget_categories taxext_custom_categories_widget',
 					'description'                 => __( 'A list or dropdown of categories with searchable exclusion controls.', 'taxonomy-extender' ),
 					'customize_selective_refresh' => true,
 					'show_instance_in_rest'       => true,
 				);
 
-				parent::__construct( 'taxext_custom_categories', __( 'Enhanced Categories', 'taxonomy-extender' ), $widget_ops );
+				WP_Widget::__construct( 'taxext_custom_categories', __( 'Enhanced Categories', 'taxonomy-extender' ), $widget_ops );
 			}
 
 			/**
@@ -55,27 +60,7 @@ function register_widget_class() {
 			public function form( $instance ) {
 				parent::form( $instance );
 
-				$categories = get_categories(
-					array(
-						'hide_empty'   => false,
-						'hierarchical' => true,
-						'orderby'      => 'name',
-						'order'        => 'ASC',
-					)
-				);
-
-				$excluded = isset( $instance['excluded_categories'] )
-					? array_map( 'absint', (array) $instance['excluded_categories'] )
-					: array();
-
-				render_term_selector(
-					$this,
-					'excluded_categories',
-					$categories,
-					$excluded,
-					__( 'Exclude Categories', 'taxonomy-extender' ),
-					true
-				);
+				render_category_exclusions( $this, $instance );
 			}
 
 			/**
@@ -88,54 +73,9 @@ function register_widget_class() {
 			public function update( $new_instance, $old_instance ) {
 				$instance = parent::update( $new_instance, $old_instance );
 
-				$instance['excluded_categories'] = isset( $new_instance['excluded_categories'] )
-					? array_values( array_unique( array_filter( array_map( 'absint', (array) $new_instance['excluded_categories'] ) ) ) )
-					: array();
+				$instance['excluded_categories'] = get_updated_exclusions( $new_instance, $old_instance, 'excluded_categories' );
 
 				return $instance;
-			}
-
-			/**
-			 * Renders the widget and safely scopes both category filters.
-			 *
-			 * @param array<string,mixed> $args     Display arguments.
-			 * @param array<string,mixed> $instance Instance settings.
-			 */
-			public function widget( $args, $instance ) {
-				add_filter( 'widget_categories_args', array( $this, 'apply_exclusions' ), 10, 2 );
-				add_filter( 'widget_categories_dropdown_args', array( $this, 'apply_exclusions' ), 10, 2 );
-
-				try {
-					parent::widget( $args, $instance );
-				} finally {
-					remove_filter( 'widget_categories_args', array( $this, 'apply_exclusions' ), 10 );
-					remove_filter( 'widget_categories_dropdown_args', array( $this, 'apply_exclusions' ), 10 );
-				}
-			}
-
-			/**
-			 * Adds selected category IDs to existing exclusions.
-			 *
-			 * @param array<string,mixed> $category_args Category query arguments.
-			 * @param array<string,mixed> $instance      Widget instance.
-			 * @return array<string,mixed>
-			 */
-			public function apply_exclusions( $category_args, $instance ) {
-				$selected = isset( $instance['excluded_categories'] )
-					? array_map( 'absint', (array) $instance['excluded_categories'] )
-					: array();
-
-				$existing = isset( $category_args['exclude'] )
-					? wp_parse_id_list( $category_args['exclude'] )
-					: array();
-
-				$excluded = array_values( array_unique( array_filter( array_merge( $existing, $selected ) ) ) );
-
-				if ( ! empty( $excluded ) ) {
-					$category_args['exclude'] = implode( ',', $excluded );
-				}
-
-				return $category_args;
 			}
 		}
 	}
