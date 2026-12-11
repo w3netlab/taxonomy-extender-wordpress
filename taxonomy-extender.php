@@ -7,7 +7,7 @@
  * Author URI: https://w3netlab.com/
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Version: 1.2.1
+ * Version: 1.3.0
  * Requires at least: 5.8
  * Requires PHP: 7.0
  * Text Domain: taxonomy-extender
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'TAXEXT_VERSION' ) ) {
-	define( 'TAXEXT_VERSION', '1.2.1' );
+	define( 'TAXEXT_VERSION', '1.3.0' );
 }
 
 if ( ! defined( 'TAXEXT_FILE' ) ) {
