@@ -77,9 +77,10 @@ WordPress at port 8898 must be running):
 npm run plugin-check
 ```
 
-GitHub runs the same checks for every pull request, and PHPUnit twice: on PHP
-7.4 with WordPress 5.9 (the oldest pair the test tools still run), and on PHP
-8.4 with the latest WordPress.
+GitHub runs the same checks for every pull request, and PHPUnit on every PHP
+version from 7.4 to 8.4, each with a WordPress release of its time: from PHP 7.4
+with WordPress 5.9 (the oldest pair the test tools still run) to PHP 8.4 with
+the latest WordPress.
 
 ## Security
 
