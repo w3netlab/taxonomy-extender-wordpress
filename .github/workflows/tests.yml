@@ -1,3 +1,6 @@
+# Runs on every pull request and on pushes to main. The repository is public:
+# pull requests from forks get a read-only token and no secrets, and the jobs
+# use none. Actions are pinned to the commit of a release tag (in the comment).
 name: Tests
 
 on:
@@ -13,24 +16,83 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  tests:
+  standards:
+    name: Coding standards and static analysis
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: shivammathur/setup-php@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.3'
           coverage: none
-      - uses: actions/setup-node@v4
+      - run: composer install --no-interaction --no-progress
+      - name: Coding standards (PHPCS)
+        run: dev-vendor/bin/phpcs -q --standard=phpcs.xml.dist
+      - name: Static analysis (PHPStan)
+        run: dev-vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+
+  tests:
+    # The oldest pair the WordPress test library and PHPUnit 9 can still run
+    # together, and the newest. Plugin headers say PHP 7.0 and WordPress 5.8.
+    name: PHPUnit (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: PHP 7.4, WordPress 5.9
+            php: '7.4'
+            core: https://wordpress.org/wordpress-5.9.zip
+          - name: PHP 8.4, latest WordPress
+            php: '8.4'
+            core: https://wordpress.org/latest.zip
+    env:
+      WP_ENV_PHP_VERSION: ${{ matrix.php }}
+      WP_ENV_CORE: ${{ matrix.core }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.3'
+          coverage: none
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
           cache: npm
+      # Composer resolves for PHP 7.4 (composer.json), so the same tools run
+      # inside both WordPress containers.
       - run: composer install --no-interaction --no-progress
-      - name: Coding standards
-        run: dev-vendor/bin/phpcs -q --standard=phpcs.xml.dist
       - run: npm ci
       - name: Start WordPress
         run: npm run test:start
+      - name: Versions in the container
+        run: |
+          npx wp-env run cli --config .wp-env.test.json php --version
+          npx wp-env run cli --config .wp-env.test.json wp core version
       - name: PHPUnit
         run: npm run test:php
+
+  plugin-check:
+    name: Release zip and Plugin Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Start WordPress with Plugin Check
+        run: npm run env:start
+      - name: Build the zip and run Plugin Check on it
+        shell: pwsh
+        run: ./bin/build.ps1 -Check

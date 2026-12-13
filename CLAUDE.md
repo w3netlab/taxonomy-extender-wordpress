@@ -11,7 +11,8 @@ WordPress.org plugin with real users. An update must not break existing sites.
   the Freemius SDK in 1.3.0. `uninstall.php` and `modules/freemius-cleanup.php`
   must stay, sites that had the SDK need them.
 - The plugin keeps its settings when it is deleted. This is the owner's decision.
-- After a change run PHPCS and PHPUnit, and try it in a real browser: the block
+- After a change run PHPCS, PHPStan and PHPUnit (and `npm run plugin-check`
+  before a release), and try it in a real browser: the block
   editor, both Widgets screens, the Customizer and Elementor use this code in
   different ways. `README.md` has the commands, `docs/release.md` the release.
 - No build step: the JavaScript and CSS in `assets/` are the files that ship.

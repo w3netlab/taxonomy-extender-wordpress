@@ -19,6 +19,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Removes the scheduled tasks that belonged to this plugin.
+ *
+ * @return void
  */
 function clear_scheduled_tasks() {
 	foreach ( array( 'fs_data_sync_taxonomy-extender', 'fs_install_sync_taxonomy-extender' ) as $hook ) {

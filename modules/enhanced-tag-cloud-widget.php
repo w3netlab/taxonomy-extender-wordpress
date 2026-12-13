@@ -19,6 +19,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Registers the enhanced widget alongside the WordPress Tag Cloud widget.
+ *
+ * @return void
  */
 function register_widget_class() {
 	if ( ! is_enabled( 'enable_tag_cloud_widget' ) ) {

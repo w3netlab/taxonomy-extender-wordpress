@@ -44,10 +44,14 @@ Start a local WordPress at <http://localhost:8898> (user `admin`, password
 npm run env:start
 ```
 
-Check the coding standards:
+Check the coding standards and run the static analysis:
 
 ```powershell
 php dev-vendor/bin/phpcs -q --standard=phpcs.xml.dist
+```
+
+```powershell
+php dev-vendor/bin/phpstan analyse --memory-limit=1G
 ```
 
 Run the tests. They use a second WordPress at port 8899, start it first:
@@ -66,7 +70,20 @@ Stop both:
 npm run env:stop && npm run test:stop
 ```
 
-GitHub runs the same checks for every pull request.
+Build the release zip and run WordPress.org's Plugin Check on it (the local
+WordPress at port 8898 must be running):
+
+```powershell
+npm run plugin-check
+```
+
+GitHub runs the same checks for every pull request, and PHPUnit twice: on PHP
+7.4 with WordPress 5.9 (the oldest pair the test tools still run), and on PHP
+8.4 with the latest WordPress.
+
+## Security
+
+Report a security problem privately, see [SECURITY.md](SECURITY.md).
 
 ## More
 
