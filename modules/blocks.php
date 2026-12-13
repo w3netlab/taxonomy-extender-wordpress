@@ -15,6 +15,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Registers block scripts, styles, and enabled block types.
+ *
+ * @return void
  */
 function register_blocks() {
 	wp_register_script(

@@ -8,6 +8,7 @@
 		"env:stop": "wp-env stop",
 		"test:start": "wp-env start --config .wp-env.test.json",
 		"test:stop": "wp-env stop --config .wp-env.test.json",
+		"plugin-check": "pwsh bin/build.ps1 -Check",
 		"test:php": "wp-env run cli --config .wp-env.test.json --env-cwd=wp-content/plugins/taxonomy-extender dev-vendor/bin/phpunit"
 	},
 	"devDependencies": {

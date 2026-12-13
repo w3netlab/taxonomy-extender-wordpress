@@ -81,6 +81,8 @@ function sanitize_settings( $input ) {
 
 /**
  * Registers the settings and fields.
+ *
+ * @return void
  */
 function register_settings() {
 	register_setting(
@@ -143,6 +145,8 @@ add_action( 'admin_init', __NAMESPACE__ . '\\register_settings' );
 
 /**
  * Adds the settings page.
+ *
+ * @return void
  */
 function add_settings_page() {
 	add_options_page(
@@ -177,6 +181,7 @@ add_filter( 'plugin_action_links_' . plugin_basename( TAXEXT_FILE ), __NAMESPACE
  * Renders a checkbox setting.
  *
  * @param array<string,string> $args Field arguments.
+ * @return void
  */
 function render_checkbox_field( $args ) {
 	$settings = get_feature_settings();
@@ -197,6 +202,8 @@ function render_checkbox_field( $args ) {
 
 /**
  * Renders the settings page.
+ *
+ * @return void
  */
 function render_settings_page() {
 	if ( ! current_user_can( 'manage_options' ) ) {
@@ -222,6 +229,8 @@ function render_settings_page() {
  *
  * Used in the Customizer, and in the Elementor editor, which shows the same
  * widget forms.
+ *
+ * @return void
  */
 function enqueue_selector_assets() {
 	wp_enqueue_style( 'taxext-admin', TAXEXT_URL . 'assets/css/admin.css', array(), TAXEXT_VERSION );
@@ -234,6 +243,7 @@ add_action( 'elementor/editor/after_enqueue_scripts', __NAMESPACE__ . '\\enqueue
  * Enqueues the assets on the settings page and the Widgets screen.
  *
  * @param string $hook_suffix Current admin screen hook.
+ * @return void
  */
 function enqueue_admin_assets( $hook_suffix ) {
 	if ( in_array( $hook_suffix, array( 'settings_page_taxonomy-extender', 'widgets.php' ), true ) ) {

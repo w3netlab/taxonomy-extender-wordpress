@@ -7,7 +7,18 @@ Builds the plugin folder and zip in dist/.
 Copies the files that Git tracks, without the ones listed in .distignore, to
 dist/taxonomy-extender and packs them as dist/taxonomy-extender.<version>.zip.
 Nothing is published.
+
+With -Check it then runs WordPress.org's Plugin Check on the built folder
+(not on the working tree) in the local WordPress (npm run env:start), which
+must be running.
+
+.EXAMPLE
+.\bin\build.ps1 -Check
 #>
+param(
+	[switch] $Check
+)
+
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $dist = Join-Path $root 'dist'
@@ -43,6 +54,16 @@ try {
 	Write-Host "Built version $version with $($files.Count) files:"
 	Write-Host "  $target"
 	Write-Host "  $zip"
+
+	if ($Check) {
+		Write-Host "`nPlugin Check on the built folder:"
+		# The repository is mapped to wp-content/plugins/taxonomy-extender.
+		npx wp-env run cli wp plugin check /var/www/html/wp-content/plugins/taxonomy-extender/dist/taxonomy-extender --slug=taxonomy-extender --format=table
+		if ($LASTEXITCODE -ne 0) {
+			throw "Plugin Check failed (exit $LASTEXITCODE)."
+		}
+		Write-Host "Plugin Check passed."
+	}
 }
 finally {
 	Pop-Location

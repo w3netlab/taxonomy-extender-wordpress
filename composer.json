@@ -6,13 +6,15 @@
 	"require-dev": {
 		"dealerdirect/phpcodesniffer-composer-installer": "^1.0",
 		"phpcompatibility/phpcompatibility-wp": "*",
-		"wp-coding-standards/wpcs": "^3.1",
+		"phpstan/phpstan": "^2.1",
 		"phpunit/phpunit": "^9.6",
+		"szepeviktor/phpstan-wordpress": "^2.0",
+		"wp-coding-standards/wpcs": "^3.1",
 		"yoast/phpunit-polyfills": "^2.0 || ^3.0 || ^4.0"
 	},
 	"config": {
 		"vendor-dir": "dev-vendor",
-		"platform": { "php": "8.1" },
+		"platform": { "php": "7.4.33" },
 		"allow-plugins": {
 			"dealerdirect/phpcodesniffer-composer-installer": true
 		},

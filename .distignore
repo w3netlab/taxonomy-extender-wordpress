@@ -12,6 +12,7 @@
 /.wp-env.test.json
 /CLAUDE.md
 /README.md
+/SECURITY.md
 /bin
 /composer.json
 /composer.lock
@@ -23,6 +24,8 @@
 /package-lock.json
 /phpcs.xml
 /phpcs.xml.dist
+/phpstan.neon
+/phpstan.neon.dist
 /phpunit.xml
 /phpunit.xml.dist
 /tests

@@ -71,6 +71,7 @@ function get_updated_exclusions( $new_instance, $old_instance, $field ) {
  *
  * @param \WP_Widget          $widget   Widget.
  * @param array<string,mixed> $instance Widget settings.
+ * @return void
  */
 function render_category_exclusions( $widget, $instance ) {
 	$categories = get_categories(
@@ -96,6 +97,7 @@ function render_category_exclusions( $widget, $instance ) {
  *
  * @param \WP_Widget          $widget   Widget.
  * @param array<string,mixed> $instance Widget settings.
+ * @return void
  */
 function render_tag_exclusions( $widget, $instance ) {
 	$taxonomy = isset( $instance['taxonomy'] ) ? sanitize_key( $instance['taxonomy'] ) : 'post_tag';
@@ -179,6 +181,7 @@ add_filter( 'widget_tag_cloud_args', __NAMESPACE__ . '\\exclude_tags', 10, 2 );
  * @param \WP_Widget          $widget        Widget.
  * @param null|string         $return_status Form status. Not used.
  * @param array<string,mixed> $instance      Widget settings.
+ * @return void
  */
 function render_core_widget_exclusions( $widget, $return_status, $instance ) {
 	$field = get_core_widget_field( $widget->id_base );

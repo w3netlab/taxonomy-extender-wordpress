@@ -85,6 +85,7 @@ function sort_terms_by_hierarchy( $terms ) {
  * @param array<int,mixed>     $selected     Selected term IDs.
  * @param string               $label        Field label.
  * @param bool                 $hierarchical Whether terms are hierarchical.
+ * @return void
  */
 function render( $widget, $field_name, $terms, $selected, $label, $hierarchical = false ) {
 	$selected = array_values( array_unique( array_map( 'absint', (array) $selected ) ) );

@@ -15,6 +15,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Adds the enabled core taxonomies to pages.
+ *
+ * @return void
  */
 function register_page_taxonomies() {
 	if ( is_enabled( 'enable_page_categories' ) ) {
@@ -32,6 +34,7 @@ add_action( 'init', __NAMESPACE__ . '\register_page_taxonomies' );
  * supplied by another plugin or theme.
  *
  * @param \WP_Query $query Main query instance.
+ * @return void
  */
 function include_pages_in_taxonomy_archives( $query ) {
 	if ( is_admin() || ! $query->is_main_query() ) {

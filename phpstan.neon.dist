@@ -1,0 +1,29 @@
+includes:
+    - dev-vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+    level: 8
+    phpVersion: 70400
+    paths:
+        - taxonomy-extender.php
+        - uninstall.php
+        - modules
+    bootstrapFiles:
+        - tests/phpstan/bootstrap.php
+    treatPhpDocTypesAsCertain: false
+    ignoreErrors:
+        # The two widget classes are declared inside register_widget_class(),
+        # only when the widget is switched on, so PHPStan never sees them as
+        # classes. WordPress loads them the same way on every site.
+        -
+            identifier: argument.type
+            message: '#^Parameter \#1 \$widget of function TaxonomyExtender\\Modules\\WidgetExclusions\\render_(category|tag)_exclusions expects WP_Widget, \$this\(TaxonomyExtender\\Modules\\Enhanced(Categories|TagCloud)Widget\\TAXEXT_Custom_(Categories|Tag_Cloud)_Widget\) given\.$#'
+            paths:
+                - modules/enhanced-categories-widget.php
+                - modules/enhanced-tag-cloud-widget.php
+        -
+            identifier: argument.type
+            message: '#^Parameter \#1 \$widget of function register_widget expects class-string<WP_Widget>\|WP_Widget, string given\.$#'
+            paths:
+                - modules/enhanced-categories-widget.php
+                - modules/enhanced-tag-cloud-widget.php
