@@ -35,8 +35,9 @@ jobs:
         run: dev-vendor/bin/phpstan analyse --no-progress --memory-limit=1G
 
   tests:
-    # The oldest pair the WordPress test library and PHPUnit 9 can still run
-    # together, and the newest. Plugin headers say PHP 7.0 and WordPress 5.8.
+    # From the oldest pair the WordPress test library and PHPUnit 9 can still
+    # run together to the newest, one job per PHP version, each with a WordPress
+    # release of its time. Plugin headers say PHP 7.0 and WordPress 5.8.
     name: PHPUnit (${{ matrix.name }})
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -47,6 +48,18 @@ jobs:
           - name: PHP 7.4, WordPress 5.9
             php: '7.4'
             core: https://wordpress.org/wordpress-5.9.zip
+          - name: PHP 8.0, WordPress 6.2
+            php: '8.0'
+            core: https://wordpress.org/wordpress-6.2.zip
+          - name: PHP 8.1, WordPress 6.4
+            php: '8.1'
+            core: https://wordpress.org/wordpress-6.4.zip
+          - name: PHP 8.2, WordPress 6.6
+            php: '8.2'
+            core: https://wordpress.org/wordpress-6.6.zip
+          - name: PHP 8.3, WordPress 7.0
+            php: '8.3'
+            core: https://wordpress.org/wordpress-7.0.zip
           - name: PHP 8.4, latest WordPress
             php: '8.4'
             core: https://wordpress.org/latest.zip
@@ -66,14 +79,14 @@ jobs:
           node-version: 24
           cache: npm
       # Composer resolves for PHP 7.4 (composer.json), so the same tools run
-      # inside both WordPress containers.
+      # inside every WordPress container.
       - run: composer install --no-interaction --no-progress
       - run: npm ci
       - name: Start WordPress
         run: npm run test:start
       - name: Versions in the container
         run: |
-          npx wp-env run cli --config .wp-env.test.json php --version
+          npx wp-env run cli --config .wp-env.test.json wp cli info
           npx wp-env run cli --config .wp-env.test.json wp core version
       - name: PHPUnit
         run: npm run test:php
